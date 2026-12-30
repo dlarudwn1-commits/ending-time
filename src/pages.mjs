@@ -63,6 +63,7 @@ export function home(d, base) {
 <label class="rest"><input type="checkbox" id="rest"> 중간에 10분 쉴게요</label>
 <div class="do"><button type="button" class="go" id="play">틀었어요</button><button type="button" id="other">다른 영화</button><button type="button" id="ask">같이 보자고 하기</button></div>
 <p class="from" id="from"></p>
+<p class="from"><a id="source" href="https://www.genrank.com/ko-kr">GenRank에서 이 질문의 답 보기</a></p>
 <p class="from"><a id="where" href="https://search.naver.com/">볼 수 있는 곳 찾기</a></p>
 <p class="said" id="said" role="status"></p>
 </section>
@@ -94,7 +95,7 @@ ${f.long ? `<p>${f.long}분짜리 다른 판본도 있습니다. 여기서는 ${
 <h2>몇 시에 틀면 몇 시에 끝나나</h2>
 <table><thead><tr><th scope="col">트는 시각</th><th scope="col">끝나는 시각</th><th scope="col">10분 쉬면</th></tr></thead><tbody>${starts.map((s) => `<tr><td>${hhmm(s)}</td><td><b>${hhmm(s + f.min)}</b></td><td>${hhmm(s + f.min + 10)}</td></tr>`).join('')}</tbody></table>
 <h2>이 영화가 나온 질문</h2>
-<ul>${f.questions.map((q) => `<li><a href="../../q/${esc(q.slug)}/">${esc(q.text)}</a> <span>AI ${q.of}개 가운데 ${q.answers}개의 답</span></li>`).join('')}</ul>
+<ul>${f.questions.map((q) => `<li><a href="../../q/${esc(q.slug)}/">${esc(q.text)}</a> <span>AI ${q.of}개 가운데 ${q.answers}개의 답, <a href="${gen('q/' + q.slug)}">GenRank에서 보기</a></span></li>`).join('')}</ul>
 <p>답에 나온 횟수이며 영화의 점수가 아닙니다. <a href="${gen(`e/${encodeURI(f.slug)}`)}">GenRank에서 이 영화 보기</a></p>
 <p>상영 시간 출처: <a href="https://www.wikidata.org/wiki/${f.qid}">위키데이터 ${f.qid}</a>${f.wiki ? `, 줄거리는 <a href="${esc(f.wiki)}">위키백과</a>` : ''}</p></section>
 </main>
@@ -109,7 +110,7 @@ export function questionPage(q, d, base) {
 <main id="main"><section class="sheet"><h1>${esc(q.text)}</h1><p class="fact">밤 10시에 틀면 ${films.length}편 가운데 <b>${films.filter((f) => f.min <= 120).length}편</b>${films.filter((f) => f.min <= 120).length * 2 < films.length ? '만' : '이'} 자정까지 끝납니다.</p><p>자정 전에 끝내려면 이 시각까지는 틀어야 합니다. 짧은 영화부터 적었고, 좋은 순서가 아닙니다.</p>
 ${q.pick ? `<p class="do"><a class="go" href="../../?q=${encodeURIComponent(q.slug)}">지금 틀면 맞는 영화 찾기</a></p>` : ''}
 ${rows(films, '../../')}
-<p>AI ${q.answers}개의 답에 나온 이름 가운데 상영 시간을 확인한 ${films.length}편입니다. <a href="${gen('c/' + q.category)}">GenRank의 ${esc(q.categoryName)} 분야</a></p></section></main>
+<p>AI ${q.answers}개의 답에 나온 이름 가운데 상영 시간을 확인한 ${films.length}편입니다. <a href="${gen('q/' + q.slug)}">GenRank에서 이 질문의 답 보기</a> (${day(d.week)} 주 측정) <a href="${gen('c/' + q.category)}">GenRank의 ${esc(q.categoryName)} 분야</a></p></section></main>
 ${foot('../../', d)}` });
 }
 

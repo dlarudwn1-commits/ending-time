@@ -66,7 +66,7 @@ function drawChoose(now) {
   if ($('#from').dataset.q !== q + film.slug) {
     $('#from').dataset.q = q + film.slug;
     $('#from').innerHTML = '<a></a> 이 질문에 AI가 말한 영화입니다.';
-    $('#from a').textContent = `“${questions.get(q)}”`; $('#from a').href = `q/${q}/`;
+    $('#from a').textContent = `“${questions.get(q)}”`; $('#from a').href = `q/${q}/`; $('#source').href = `https://www.genrank.com/ko-kr/q/${q}`;
   }
 }
 function drawWatch(now) {

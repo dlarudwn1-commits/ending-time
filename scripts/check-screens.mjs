@@ -48,7 +48,7 @@ await Promise.all([360, 390, 1280].map(async (width) => {
   await page.check('#rest'); expect(await mins() <= 100, '10분 쉬기');
   for (let i = 0; i < 9; i += 1) await page.click('#earlier'); if (await page.isDisabled('#play')) { expect(/늦춰 보세요/.test(await text('#last')), '맞는 영화 없음 안내'); await look('none'); } else problems.push(`${width} 실패: 짧은 시간`);
   for (let i = 0; i < 14; i += 1) await page.click('#later'); await page.uncheck('#rest');
-  await page.selectOption('#want', { label: '한국 로맨스 영화 명작 추천해 줘' }); expect(/한국 로맨스/.test(await text('#from')), '질문 출처');
+  await page.selectOption('#want', { label: '한국 로맨스 영화 명작 추천해 줘' }); expect(/한국 로맨스/.test(await text('#from')), '질문 출처'); expect((await page.getAttribute('#source', 'href')).endsWith('/ko-kr/q/film-korean-best-general-3'), 'GenRank 질문 링크');
   const f = await text('#film'); const len = await mins();
   await page.click('#ask'); await look('ask'); await page.click('#ask-late'); await page.click('#ask-send'); await page.waitForFunction(() => /복사/.test(document.querySelector('#said').textContent));
   const invited = (await page.evaluate(() => navigator.clipboard.readText())); expect(invited.includes(f), `초대장 ${invited}`);
