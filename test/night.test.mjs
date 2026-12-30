@@ -28,6 +28,10 @@ test('멈추면 끝나는 시각이 밀린다', () => {
   assert.equal(p.end, at('23:55:00')); assert.equal(p.played, 25); assert.equal(p.done, false);
   assert.equal(progress({ ...w, pausedAt: null }, at('23:45:00')).done, true);
 });
+test('틀기 전과 튼 뒤의 끝나는 시각이 같다', () => {
+  const start = at('22:00:10');
+  assert.equal(progress({ start, min: 96, held: 0, pausedAt: null }, start + 1000).end, endOf({ min: 96 }, start));
+});
 test('같이 보기', () => {
   assert.deepEqual(invite(at('22:00:00'), 100, at('21:50:00')), { state: 'before', wait: 10 });
   assert.deepEqual(invite(at('22:00:00'), 100, at('22:08:30')), { state: 'running', from: 8 });

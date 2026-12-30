@@ -52,7 +52,7 @@ export function fitting(films, { now, limit, rest = 0, seen = new Set() }) {
 export function progress(w, now) {
   const held = w.held + (w.pausedAt ? now - w.pausedAt : 0);
   const played = Math.min(Math.max(0, now - w.start - held), w.min * MIN);
-  return { end: w.start + w.min * MIN + held, played: played / MIN, left: w.min - played / MIN, done: played >= w.min * MIN };
+  return { end: ceilMin(w.start + held) + w.min * MIN, played: played / MIN, left: w.min - played / MIN, done: played >= w.min * MIN };
 }
 
 /** 같이 보기 약속: 시작 전인지, 어디부터 틀면 함께 끝나는지 */

@@ -52,7 +52,7 @@ await Promise.all([360, 390, 1280].map(async (width) => {
   const f = await text('#film'); const len = await mins();
   await page.click('#ask'); await look('ask'); await page.click('#ask-late'); await page.click('#ask-send'); await page.waitForFunction(() => /복사/.test(document.querySelector('#said').textContent));
   const invited = (await page.evaluate(() => navigator.clipboard.readText())); expect(invited.includes(f), `초대장 ${invited}`);
-  await page.click('#play'); expect(await page.isVisible('#watching') && (await text('#left')).endsWith('남음'), '보는 중'); await look('watch');
+  const told = await text('#time'); await page.click('#play'); expect((await text('#time')) === told, '틀기 전후의 시각'); expect(await page.isVisible('#watching') && (await text('#left')).endsWith('남음'), '보는 중'); await look('watch');
   const end = await text('#time'); await page.clock.runFor(20 * 60_000); await page.click('#pause'); await page.clock.runFor(10 * 60_000); expect((await text('#time')) !== end, '멈추면 밀림'); await page.click('#pause');
   await page.reload(); expect(await page.isVisible('#watching') && (await text('#film')) === f, '새로 열어도 이어짐');
   await page.clock.runFor(len * 60_000); await page.waitForSelector('#finished:not([hidden])'); await page.click('#yes'); expect((await text('#seen-list')).includes(f), '끝까지 본 영화'); await look('seen');
