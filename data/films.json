@@ -1645,8 +1645,8 @@
    "year": null,
    "min": 103,
    "countries": [
-    "세르비아",
     "몬테네그로",
+    "세르비아",
     "크로아티아",
     "슬로베니아",
     "프랑스"
@@ -1856,8 +1856,8 @@
    "year": 1985,
    "min": 124,
    "countries": [
-    "미국",
-    "브라질"
+    "브라질",
+    "미국"
    ],
    "wiki": "https://ko.wikipedia.org/wiki/%EA%B1%B0%EB%AF%B8_%EC%97%AC%EC%9D%B8%EC%9D%98_%ED%82%A4%EC%8A%A4_(%EC%98%81%ED%99%94)",
    "qid": "Q1215865"
@@ -3582,8 +3582,8 @@
    "countries": [
     "영국",
     "미국",
-    "스페인",
-    "캐나다"
+    "캐나다",
+    "스페인"
    ],
    "rating": "12",
    "wiki": "https://ko.wikipedia.org/wiki/%EB%A0%88%EC%9D%B4_%EA%B1%B4",
@@ -4599,8 +4599,8 @@
     "스위스",
     "이탈리아",
     "벨기에",
-    "스페인",
-    "아일랜드"
+    "아일랜드",
+    "스페인"
    ],
    "wiki": "https://ko.wikipedia.org/wiki/%EB%B3%B4%EB%A6%AC%EB%B0%AD%EC%9D%84_%ED%9D%94%EB%93%9C%EB%8A%94_%EB%B0%94%EB%9E%8C",
    "qid": "Q827106"
@@ -4981,8 +4981,8 @@
    "min": 121,
    "countries": [
     "프랑스",
-    "덴마크",
     "스웨덴",
+    "덴마크",
     "노르웨이"
    ],
    "wiki": "https://ko.wikipedia.org/wiki/%EC%82%AC%EB%9E%91%ED%95%A0_%EB%95%90_%EB%88%84%EA%B5%AC%EB%82%98_%EC%B5%9C%EC%95%85%EC%9D%B4_%EB%90%9C%EB%8B%A4",
@@ -5273,10 +5273,10 @@
    "year": 2013,
    "min": 126,
    "countries": [
-    "대한민국",
-    "체코",
     "프랑스",
-    "미국"
+    "미국",
+    "대한민국",
+    "체코"
    ],
    "wiki": "https://ko.wikipedia.org/wiki/%EC%84%A4%EA%B5%AD%EC%97%B4%EC%B0%A8",
    "qid": "Q492908"
@@ -6234,8 +6234,8 @@
    "year": 2012,
    "min": 159,
    "countries": [
-    "덴마크",
     "영국",
+    "덴마크",
     "노르웨이"
    ],
    "wiki": "https://ko.wikipedia.org/wiki/%EC%95%A1%ED%8A%B8_%EC%98%A4%EB%B8%8C_%ED%82%AC%EB%A7%81",
@@ -6648,9 +6648,9 @@
    "year": 2005,
    "min": 127,
    "countries": [
-    "영국",
     "프랑스",
-    "미국"
+    "미국",
+    "영국"
    ],
    "wiki": "https://ko.wikipedia.org/wiki/%EC%98%A4%EB%A7%8C%EA%B3%BC_%ED%8E%B8%EA%B2%AC_(2005%EB%85%84_%EC%98%81%ED%99%94)",
    "qid": "Q270385"
@@ -6739,10 +6739,10 @@
    "year": 2000,
    "min": 115,
    "countries": [
-    "홍콩",
-    "중화민국",
     "중화인민공화국",
-    "미국"
+    "미국",
+    "홍콩",
+    "중화민국"
    ],
    "rating": "15",
    "wiki": "https://ko.wikipedia.org/wiki/%EC%99%80%ED%98%B8%EC%9E%A5%EB%A3%A1",
@@ -7961,8 +7961,8 @@
    "year": 2017,
    "min": 109,
    "countries": [
-    "미국",
-    "멕시코"
+    "멕시코",
+    "미국"
    ],
    "wiki": "https://ko.wikipedia.org/wiki/%EC%BD%94%EC%BD%94_(%EC%98%81%ED%99%94)",
    "qid": "Q5815826"
@@ -8754,9 +8754,9 @@
    "year": 2013,
    "min": 105,
    "countries": [
-    "멕시코",
     "네덜란드 왕국",
     "독일",
+    "멕시코",
     "프랑스"
    ],
    "wiki": "https://ko.wikipedia.org/wiki/%ED%97%AC%EB%A6%AC",
