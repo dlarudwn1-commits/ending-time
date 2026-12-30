@@ -75,7 +75,7 @@ export function home(d, base) {
 <section class="desk" id="together" hidden><p class="left" id="together-say"></p><div class="do"><button type="button" class="go" id="join">같이 틀었어요</button><button type="button" id="mine">내 영화 고르기</button></div></section>
 <dialog id="ask-box" aria-labelledby="ask-title"><h2 id="ask-title">몇 시에 같이 틀까요?</h2><p class="ask-time"><button type="button" id="ask-early" aria-label="5분 앞으로">−</button><b id="ask-at"></b><button type="button" id="ask-late" aria-label="5분 뒤로">+</button></p><p id="ask-end"></p><div class="do"><button type="button" class="go" id="ask-send">초대장 보내기</button><button type="button" id="ask-close">닫기</button></div></dialog>
 <section class="seen" id="seen" hidden><h2>끝까지 본 영화</h2><ul id="seen-list"></ul></section>
-<section class="why"><h2>제목은 AI가, 끝나는 시각은 여기서</h2><p>GenRank.com은 매주 여러 AI에 “${esc(d.questions[0].text)}” 같은 질문을 합니다. 그 질문에는 지금이 몇 시인지, 언제 자야 하는지가 없습니다. 영화 질문 ${d.questions.length}개의 답에 나온 ${d.films.length}편에 상영 시간을 붙여, 오늘 밤에 맞는 영화로 바꿨습니다.</p></section>
+<section class="why"><h2>제목은 AI가, 끝나는 시각은 여기서</h2><p>GenRank.com은 매주 여러 AI에 “${esc(d.questions[0].text)}” 같은 질문을 합니다. 그 질문에는 지금이 몇 시인지, 언제 자야 하는지가 없습니다. 영화 질문 ${d.questions.length}개의 답에 나온 ${d.films.length}편에 상영 시간을 붙여, 오늘 밤에 맞는 영화로 바꿨습니다. 밤 10시에 틀면 그중 ${d.films.filter((f) => f.min > 120).length}편은 자정을 넘깁니다.</p></section>
 </main>
 ${foot('./', d)}
 <script type="application/json" id="data">${JSON.stringify({ films: d.films.map((f) => ({ slug: f.slug, title: f.title, min: f.min, sub: sub(f), known: f.known && f.rating !== 'Adults only', year: f.year, q: f.questions.map((x) => x.slug) })), questions: d.questions.map((q) => [q.slug, q.text]) }).replace(/</g, '\\u003c')}</script>` });
@@ -106,7 +106,7 @@ const rows = (films, up) => `<ul class="films">${films.map((f) => `<li><a href="
 export function questionPage(q, d, base) {
   const films = d.films.filter((f) => f.questions.some((x) => x.slug === q.slug)).sort((a, b) => a.min - b.min);
   return layout({ title: `${q.text} 자정 전에 끝나는 영화로 | ${TITLE}`, desc: `AI가 말한 영화 ${films.length}편을 짧은 것부터. 자정 전에 끝내려면 늦어도 몇 시에 틀어야 하는지 함께 적었습니다.`, path: `q/${q.slug}/`, up: '../../', base, body: `${top('../../')}
-<main id="main"><section class="sheet"><h1>${esc(q.text)}</h1><p>자정 전에 끝내려면 이 시각까지는 틀어야 합니다. 짧은 영화부터 적었고, 좋은 순서가 아닙니다.</p>
+<main id="main"><section class="sheet"><h1>${esc(q.text)}</h1><p class="fact">밤 10시에 틀면 ${films.length}편 가운데 <b>${films.filter((f) => f.min <= 120).length}편</b>${films.filter((f) => f.min <= 120).length * 2 < films.length ? '만' : '이'} 자정까지 끝납니다.</p><p>자정 전에 끝내려면 이 시각까지는 틀어야 합니다. 짧은 영화부터 적었고, 좋은 순서가 아닙니다.</p>
 ${q.pick ? `<p class="do"><a class="go" href="../../?q=${encodeURIComponent(q.slug)}">지금 틀면 맞는 영화 찾기</a></p>` : ''}
 ${rows(films, '../../')}
 <p>AI ${q.answers}개의 답에 나온 이름 가운데 상영 시간을 확인한 ${films.length}편입니다. <a href="${gen('c/' + q.category)}">GenRank의 ${esc(q.categoryName)} 분야</a></p></section></main>

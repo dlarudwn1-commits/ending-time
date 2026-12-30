@@ -80,6 +80,9 @@ body[data-mode=watching] .why, body[data-mode=watching] .seen { display: none; }
 .sheet section li, .sheet li { padding: 7px 0; }
 .sheet li a, .sheet p a:not(.go), summary { display: inline-block; min-height: 32px; }
 .sheet p.do a { display: inline-flex; min-height: 56px; }
+.fact { font: 24px/1.45 var(--title); }
+.fact b { font-weight: 400; color: #8A1C31; }
+.films + p { margin-top: 18px; }
 .films li { display: grid; grid-template-columns: 1fr auto; gap: 0 16px; border-bottom: 1px solid #D9CCC7; }
 .films span { grid-column: 1; font-size: 16px; }
 .films b { grid-column: 2; grid-row: 1 / 3; align-self: center; font-weight: 400; color: #8A1C31; }
