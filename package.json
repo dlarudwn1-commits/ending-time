@@ -1,0 +1,19 @@
+{
+  "name": "ending-time",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "fetch:ai": "node scripts/fetch-genrank.mjs",
+    "fetch:runtime": "node scripts/fetch-runtimes.mjs",
+    "build": "node scripts/build.mjs"
+  },
+  "devDependencies": {
+    "@fontsource/gowun-dodum": "^5.0.0",
+    "@fontsource/song-myung": "^5.0.0",
+    "@resvg/resvg-js": "^2.6.2",
+    "satori": "^0.18.0"
+  }
+}

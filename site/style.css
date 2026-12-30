@@ -1,0 +1,104 @@
+:root { color-scheme: only light; --curtain: #4A0D18; --fold: #5E1322; --deep: #2C060D; --screen: #E8EEF0; --ink: #15181B; --lamp: #FFD35C; --cream: #F8E9E6; --title: 'Song Myung', 'Nanum Myeongjo', serif; }
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background-color: var(--curtain); background-image: repeating-linear-gradient(90deg, var(--deep) 0, var(--curtain) 14px, var(--fold) 30px, var(--curtain) 44px, var(--deep) 58px); background-attachment: fixed; color: var(--cream); font: 17px/1.6 'Gowun Dodum', 'Apple SD Gothic Neo', sans-serif; word-break: keep-all; overflow-wrap: anywhere; }
+a { color: inherit; text-underline-offset: 4px; }
+button, select, input { font: inherit; }
+h1, h2, p { margin: 0; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 3px solid var(--lamp); outline-offset: 3px; }
+.screen :focus-visible, .sheet :focus-visible, dialog :focus-visible { outline-color: #8A1C31; }
+.skip { position: absolute; left: -999px; background: var(--lamp); color: var(--ink); padding: 10px 16px; z-index: 9; }
+.skip:focus { left: 8px; top: 8px; }
+.top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 20px; max-width: 1160px; margin: auto; padding: max(12px, env(safe-area-inset-top)) 20px 8px; }
+.top a { display: inline-block; padding: 8px 0; }
+.mark { font: 24px/1.3 var(--title); text-decoration: none; }
+.top nav { display: flex; gap: 18px; font-size: 16px; }
+main { max-width: 1160px; margin: auto; padding: 4px 20px 32px; }
+
+/* 상영관 화면. 이 앱에서 가장 밝은 곳 */
+.screen { background: var(--screen); color: var(--ink); box-shadow: 0 0 60px rgb(232 238 240 / .28); display: flex; flex-direction: column; }
+.card { padding: 26px 24px 20px; display: grid; align-content: center; flex: 1; }
+.lead { font-size: 20px; }
+.screen h1 { font-family: var(--title); font-weight: 400; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 .22em; line-height: 1.1; font-size: clamp(30px, 9vw, 58px); }
+.when b { font-weight: 400; font-size: 2.15em; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.end { font-size: 1.55em; color: #8A1C31; }
+.film { font: 27px/1.35 var(--title); margin-top: 12px; }
+.sub { font-size: 17px; }
+.last { margin-top: 12px; font-size: 18px; min-height: 3.2em; }
+.reel { height: 8px; background: #C5CFD3; }
+.reel i { display: block; height: 100%; width: 0; background: #8A1C31; }
+.flip { animation: flip .5s ease-out; }
+@keyframes flip { from { opacity: 0; } }
+
+.desk { padding: 22px 0 0; display: grid; gap: 18px; align-content: start; }
+.limit { display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: 6px 12px; }
+.limit label, .want label { font-size: 18px; }
+#limit-say { font: 28px/1.2 var(--title); color: var(--lamp); }
+.dial { grid-column: 1 / -1; display: grid; grid-template-columns: 52px 1fr 52px; gap: 12px; align-items: center; }
+.dial button, .ask-time button { width: 52px; height: 52px; border-radius: 50%; font-size: 26px; line-height: 1; padding: 0; }
+input[type=range] { width: 100%; height: 44px; margin: 0; accent-color: var(--lamp); }
+.want { display: grid; gap: 8px; }
+select { width: 100%; min-height: 52px; padding: 0 14px; border: 0; border-radius: 6px; background: var(--cream); color: var(--ink); }
+.rest { display: flex; align-items: center; gap: 12px; min-height: 40px; }
+.rest input { width: 32px; height: 32px; margin: 0; accent-color: var(--lamp); }
+.do { display: flex; flex-wrap: wrap; gap: 10px; }
+button, .do a { min-height: 52px; padding: 10px 20px; border: 2px solid currentColor; border-radius: 6px; background: transparent; color: inherit; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; }
+.do > * { flex: 1 1 40%; }
+.do .go { flex-basis: 100%; min-height: 60px; font-size: 21px; background-color: var(--lamp); color: var(--ink); border-color: var(--lamp); }
+button:disabled { opacity: .5; cursor: default; }
+.from + .from { margin-top: -12px; }
+.from, .said, #hint { font-size: 16px; }
+.said:empty { display: none; }
+.left { font: 28px/1.4 var(--title); }
+.why, .seen { padding-top: 40px; max-width: 62ch; }
+.why h2, .seen h2 { font: 27px/1.4 var(--title); margin-bottom: 8px; }
+#seen-list { list-style: none; padding: 0; margin: 0; }
+#seen-list li { display: grid; grid-template-columns: 1fr auto auto; gap: 14px; align-items: center; padding: 6px 0; }
+#seen-list button { min-height: 40px; padding: 4px 12px; font-size: 16px; }
+dialog { width: min(420px, calc(100vw - 32px)); border: 0; border-radius: 0; background: var(--screen); color: var(--ink); padding: 26px 24px; }
+dialog::backdrop { background: rgb(20 3 7 / .8); }
+dialog h2 { font: 26px/1.35 var(--title); }
+.ask-time { display: flex; justify-content: space-between; align-items: center; margin: 18px 0 8px; }
+.ask-time b { font: 34px/1.2 var(--title); }
+dialog .do { margin-top: 20px; }
+footer { max-width: 1160px; margin: auto; padding: 8px 20px max(28px, env(safe-area-inset-bottom)); font-size: 16px; }
+footer a { display: inline-block; min-height: 32px; min-width: 32px; }
+
+/* 영화가 돌아가는 동안 객석 불을 끈다 */
+body[data-mode=watching] { background-color: #1B0408; background-image: none; }
+body[data-mode=watching] .screen { box-shadow: 0 0 90px rgb(232 238 240 / .2); }
+body[data-mode=watching] .why, body[data-mode=watching] .seen { display: none; }
+
+.sheet { background: #FBF6F3; color: var(--ink); padding: 26px 24px 30px; }
+.screen + .sheet { margin-top: 18px; }
+.sheet h1 { font: clamp(28px, 6vw, 42px)/1.3 var(--title); margin-bottom: 10px; }
+.sheet h2 { font: 25px/1.4 var(--title); margin: 30px 0 8px; }
+.sheet p { max-width: 66ch; margin-bottom: 10px; }
+.sheet .do { margin: 14px 0; max-width: 520px; }
+.sheet ul { padding: 0; margin: 0; list-style: none; }
+.sheet section li, .sheet li { padding: 7px 0; }
+.sheet li a, .sheet p a:not(.go), summary { display: inline-block; min-height: 32px; }
+.sheet p.do a { display: inline-flex; min-height: 56px; }
+.films li { display: grid; grid-template-columns: 1fr auto; gap: 0 16px; border-bottom: 1px solid #D9CCC7; }
+.films span { grid-column: 1; font-size: 16px; }
+.films b { grid-column: 2; grid-row: 1 / 3; align-self: center; font-weight: 400; color: #8A1C31; }
+.films a { font-size: 19px; min-width: 32px; }
+table { border-collapse: collapse; width: 100%; max-width: 560px; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; font-weight: 400; padding: 9px 8px 9px 0; border-bottom: 1px solid #D9CCC7; }
+td b { font-weight: 400; color: #8A1C31; }
+summary { font: 22px/1.5 var(--title); padding: 10px 0; cursor: pointer; display: list-item; }
+@media (min-width: 900px) {
+  .home main { display: grid; grid-template-columns: 1.65fr 1fr; gap: 0 48px; }
+  .home .screen { min-height: 500px; }
+  .home .card { padding: 40px 52px; }
+  .home .desk { padding-top: 4px; }
+  .film { font-size: 36px; }
+  .why, .seen { grid-column: 1 / -1; }
+  .page main { max-width: 900px; }
+  .page .top, .page footer { max-width: 900px; }
+  .page .card { padding: 36px 44px; }
+  .sheet { padding: 34px 44px; }
+}
+@media (prefers-reduced-motion: reduce) { .flip { animation: none; } }
+.film a, .from a, #seen-list a { display: inline-block; min-height: 34px; padding: 3px 0; }
